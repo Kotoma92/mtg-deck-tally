@@ -54,10 +54,10 @@ git checkout -b <type>/<short-description>
 - **Automated Staging Deploy**: Opening or updating a PR triggers GitHub Actions (`.github/workflows/deploy.yml`) to automatically build and deploy the branch to **Staging (Beta)** at:
   **`https://beta.tally.rolandtech.org`**
 - The action posts/updates a sticky comment on the PR with the preview link and commit SHA.
-- **Do not merge yet**: Test and QC the live changes on `beta.tally.rolandtech.org`. If fixes are needed, push additional commits to the branch (each push automatically refreshes staging). Request user review/feedback.
+- **Do not merge before this step is done**: Test and QC the live changes on `beta.tally.rolandtech.org`. If fixes are needed, push additional commits to the branch (each push automatically refreshes staging).
 
 ### 3. Production Deployment (On PR Merge)
-- Once Quality Control (QC) is satisfied and the PR is approved by the user:
+- Once the changes have been tested on beta and work there, agents may merge without waiting for the user's approval:
   - Merge the PR into `main` (via GitHub UI or `gh pr merge --squash` / `gh pr merge --merge`).
   - The push to `main` triggers GitHub Actions to automatically deploy to **Production** at:
     **`https://tally.rolandtech.org`**
